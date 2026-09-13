@@ -1,7 +1,10 @@
-// Ctrl b is unbound because Claude Code uses it to background tasks. Ctrl a is left
-// alone too: it is beginning-of-line in every shell and editor.
+// Ctrl b is unbound because Claude Code uses it to background tasks, and Ctrl g
+// because Claude Code opens the prompt in $EDITOR with it. Unbinding Ctrl g costs
+// the locked mode it drove, which goes unused here. Ctrl a is left alone too: it
+// is beginning-of-line in every shell and editor.
 keybinds {
     unbind "Ctrl b"
+    unbind "Ctrl g"
 
     normal {
         // Claude Code: Shift+Enter = newline. Terminals send CSI-u (ESC [ 13 ; 2 u)
