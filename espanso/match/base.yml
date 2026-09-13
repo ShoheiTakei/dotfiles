@@ -1,0 +1,28 @@
+matches:
+  - trigger: ":llmtask"
+    replace: |
+      Goal:
+
+      * $|$
+
+      Context Pointers:
+
+      * 
+
+      Constraints:
+
+      * 
+
+      Done When:
+
+      * 
+
+  - trigger: ":llmreport"
+    replace: |
+      作業後、以下の報告をしてください。
+      - 変更したファイル
+      - 実行した検証
+      - 通ったチェック
+      - 通らなかったチェック
+      - 未確認事項
+      - 人間判断してほしい点$|$
