@@ -1,0 +1,30 @@
+// Review layout: PR diff on the left, Claude Code over Codex on the right.
+//   zellij --layout review
+//
+// The panes keep the default tab/status bars, which a layout drops unless the
+// template lists them.
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab name="review" {
+        pane split_direction="vertical" {
+            // The diff pane drops into a shell once less exits, so it doubles
+            // as the tab's shell (re-run with `gh pr diff | less -R`).
+            pane name="diff" size="50%" command="zsh" {
+                args "-ic" "gh pr diff --color=always | less -R; exec zsh"
+            }
+            pane split_direction="horizontal" {
+                pane name="claude" command="claude"
+                pane name="codex" command="codex"
+            }
+        }
+    }
+}
