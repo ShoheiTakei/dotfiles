@@ -1,0 +1,11 @@
+font-family = "HackGen Console NF"
+font-size = 21
+
+background = #1f1f28
+background-opacity = 0.9
+
+window-width = 124
+window-height = 32
+
+macos-option-as-alt = true
+macos-titlebar-style = hidden
