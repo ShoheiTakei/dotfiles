@@ -1,10 +1,45 @@
-// Ctrl b is unbound because Claude Code uses it to background tasks, and Ctrl g
-// because Claude Code opens the prompt in $EDITOR with it. Unbinding Ctrl g costs
-// the locked mode it drove, which goes unused here. Ctrl a is left alone too: it
-// is beginning-of-line in every shell and editor.
+// Ctrl は pane の中のプログラム（nvim/LazyVim, Claude Code, シェル）のものとして
+// 全て明け渡す。zellij 自身のモード切替は Alt へ移した。例外は Ctrl q ひとつで、
+// nvim では Ctrl v の別名でしかなく実質未使用なので、これを唯一のプレフィックスに
+// する。旧 Ctrl q = Quit は session モード内の q へ退避した。
+//
+// 素の unbind を keybinds 直下に書いても、デフォルトが shared_except で張る
+// バインド（Ctrl b/g/h/n/o/p/q/s/t が全部そう）には効かず黙って無視される。
+// そのため shared ブロックに入れる。
 keybinds {
-    unbind "Ctrl b"
-    unbind "Ctrl g"
+    shared {
+        unbind "Ctrl b" "Ctrl g" "Ctrl h" "Ctrl n" "Ctrl o" "Ctrl p" "Ctrl s" "Ctrl t"
+    }
+
+    shared_except "session" "locked" {
+        bind "Ctrl q" { SwitchToMode "Session"; }
+    }
+
+    // Alt f/n/i/o/h/j/k/l/=/+/-/[/]/p/Shift p はデフォルトで埋まっているので避ける。
+    // Pane モードは Alt p が TogglePaneInGroup なので Alt w（window の w）。
+    shared_except "locked" {
+        bind "Alt g" { SwitchToMode "Locked"; }
+        bind "Alt r" { SwitchToMode "Resize"; }
+        bind "Alt m" { SwitchToMode "Move"; }
+        bind "Alt s" { SwitchToMode "Scroll"; }
+        bind "Alt t" { SwitchToMode "Tab"; }
+        bind "Alt w" { SwitchToMode "Pane"; }
+    }
+
+    session {
+        bind "q" { Quit; }
+
+        // tmux 風パススルー: Ctrl q Ctrl q で 0x11 を pane にそのまま送る
+        // （デフォルトの tmux モードの bind "Ctrl b" { Write 2; } と同じ手）。
+        bind "Ctrl q" { Write 17; SwitchToMode "Normal"; }
+    }
+
+    scroll {
+        // デフォルトの e は EditScrollback { ansi: false } で ANSI を剥がすため、
+        // scrollback_editor には色の無いテキストしか渡らない。ansi=true で色を残し、
+        // nvim 側（autocmds.lua）でターミナルバッファとして描画する。
+        bind "e" { EditScrollback ansi=true; SwitchToMode "Normal"; }
+    }
 
     normal {
         // Claude Code: Shift+Enter = newline. Terminals send CSI-u (ESC [ 13 ; 2 u)
@@ -22,7 +57,7 @@ plugins {
 
 copy_on_select true
 show_startup_tips false
-scrollback_editor "nvim"
+scrollback_editor "nvim -R"
 
 load_plugins {
     "file:~/.config/zellij/plugins/zellij-attention.wasm"

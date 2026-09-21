@@ -115,8 +115,9 @@ alt-tab = 'workspace-back-and-forth'
 # globally before they reach the focused app.
 alt-shift-f = 'fullscreen'
 
-# Alt + s to toggle between horizontal and vertical split
-alt-s = 'layout v_accordion' # 'layout h_accordion' | 'layout v_accordion' | 'layout h_tiles' | 'layout v_tiles' | 'layout tiles' | 'layout accordion'
+# Alt + Shift + s to use vertical accordion layout.
+# Leave plain Alt + s unbound so it reaches zellij's Scroll mode.
+alt-shift-s = 'layout v_accordion' # 'layout h_accordion' | 'layout v_accordion' | 'layout h_tiles' | 'layout v_tiles' | 'layout tiles' | 'layout accordion'
 
 # Alt + r to resize mode (you can also resize by holding Alt + right mouse button)
 alt-r = 'mode resize'

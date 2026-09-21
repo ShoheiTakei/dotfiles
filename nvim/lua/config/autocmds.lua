@@ -19,3 +19,18 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "CmdlineLeave" }, {
     vim.system({ "macism", "com.apple.keylayout.ABC" }, { detach = true })
   end,
 })
+
+-- zellij の EditScrollback（scroll mode の e）は $TMPDIR/<uuid>.dump に ANSI 付きで
+-- 書き出す。通常のバッファで開くと生のエスケープが見えるだけなので、nvim 内蔵の
+-- ターミナルエミュレータに解釈させて端末と同じ色で表示する。
+-- 無関係な *.dump を巻き込まないよう、ファイル名が UUID のものだけに限定する。
+vim.api.nvim_create_autocmd("BufReadPost", {
+  pattern = "*.dump",
+  callback = function(ev)
+    if not vim.fn.fnamemodify(ev.file, ":t"):match("^%x+%-%x+%-%x+%-%x+%-%x+%.dump$") then
+      return
+    end
+    vim.cmd.terminal("cat " .. vim.fn.fnameescape(ev.file))
+    vim.cmd.stopinsert()
+  end,
+})
