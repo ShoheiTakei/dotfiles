@@ -14,4 +14,7 @@ vim.keymap.set("n", "<leader>yP", function()
   vim.notify("Copied: " .. path)
 end, { desc = "Copy absolute path" })
 
-vim.keymap.set("i", "jj", "<Esc>", { desc = "Exit insert mode" })
+vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
+
+vim.keymap.set({ "n", "x", "o" }, "B", "^", { desc = "Beginning of line" })
+vim.keymap.set({ "n", "x", "o" }, "E", "$", { desc = "End of line" })
