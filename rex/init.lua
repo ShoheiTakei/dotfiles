@@ -20,6 +20,7 @@ rex.bind("ctrl+s>r", "session.rename")
 rex.bind("ctrl+s>j", "session.next")
 rex.bind("ctrl+s>k", "session.previous")
 rex.bind("ctrl+s>q", "session.close")
+rex.bind("ctrl+s>x", "pane.copy_mode.enter")
 
 rex.mode("pane", { exclusive = true })
 rex.bind("alt+w", "client.mode.enter", { name = "pane", once = true })
@@ -59,7 +60,6 @@ rex.bind("alt+n", "pane.split.auto")
 rex.bind("alt+f", "toggle_floating")
 rex.bind("alt+i", "client.tab.move.backward")
 rex.bind("alt+o", "client.tab.move.forward")
-rex.bind("alt+s", "pane.copy_mode.enter")
 
 rex.action({
   name = "toggle_floating",
